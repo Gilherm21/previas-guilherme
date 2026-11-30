@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prévia de site</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=Unbounded:wght@500;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=Italiana&family=Jost:wght@300;400;500&family=Syne:wght@600;800&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.page{display:none}
+.page.on{display:block}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+.nota-previa{font-size:.82rem;opacity:.8;margin-top:10px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.zap{position:fixed;right:18px;bottom:18px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.zap svg{width:30px;height:30px}
+
+/* ============ raiz ============ */
+#raiz{font-family:"Work Sans",system-ui,sans-serif;min-height:100vh;place-items:center;text-align:center;padding:40px;background:#fff;color:#222}
+#raiz.on{display:grid}
+
+/* ============ SÓ RISO: caderno de criança ============ */
+.soriso{--azul:#2B4C9B;--amarelo:#FFE14D;--verm:#E5483B;--verde:#3FA34D;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#1d2a4d;
+  background-color:#fff;background-image:linear-gradient(#e3ebf8 1px,transparent 1px),linear-gradient(90deg,#e3ebf8 1px,transparent 1px);background-size:26px 26px;line-height:1.6;font-size:1.06rem}
+.soriso h1,.soriso h2,.soriso .mao{font-family:"Gaegu",cursive;font-weight:700;line-height:1.05}
+.soriso header{padding:22px 0;border-bottom:3px dashed var(--azul);background:#fff}
+.soriso header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.soriso .logo{font-family:"Gaegu",cursive;font-size:2rem;color:var(--azul);text-decoration:none}
+.soriso .btn{display:inline-block;font-weight:700;background:var(--verm);color:#fff;text-decoration:none;padding:13px 22px;border-radius:14px;border:3px solid #1d2a4d;box-shadow:4px 4px 0 #1d2a4d}
+.soriso .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #1d2a4d}
+.soriso .heroi{padding:64px 0 70px}
+.soriso .heroi .w{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.soriso h1{font-size:clamp(2.8rem,7vw,4.6rem);color:var(--azul)}
+.soriso h1 span{background:linear-gradient(transparent 55%,var(--amarelo) 55%,var(--amarelo) 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.soriso .heroi p{font-size:1.2rem;margin:20px 0 28px;max-width:30em}
+.soriso .desenho{position:relative}
+.soriso .adesivo{position:absolute;right:-6px;top:-10px;width:128px;height:128px;border-radius:50%;background:var(--amarelo);border:3px solid #1d2a4d;display:grid;place-items:center;text-align:center;transform:rotate(12deg);font-family:"Gaegu",cursive;font-size:1.2rem;line-height:1}
+.soriso .adesivo b{font-size:2.2rem;display:block}
+.soriso section.bloco{padding:56px 0}
+.soriso h2{font-size:clamp(2.2rem,5vw,3rem);color:var(--azul);margin-bottom:22px}
+.soriso .lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;max-width:820px}
+.soriso .lista li{padding:12px 0 12px 42px;position:relative;font-size:1.12rem;border-bottom:2px dotted #b9c6e4}
+.soriso .lista li::before{content:"";position:absolute;left:4px;top:14px;width:24px;height:20px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2 11 L9 17 L22 2' fill='none' stroke='%233FA34D' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.soriso .pais{background:var(--azul);color:#fff;border-radius:28px;padding:38px;max-width:820px;transform:rotate(-.6deg)}
+.soriso .pais h2{color:var(--amarelo)}
+.soriso footer{padding:40px 0 70px;border-top:3px dashed var(--azul);background:#fff}
+.soriso .onde{font-size:1.1rem}
+
+/* ============ DUOVISO: dois tons ============ */
+.duoviso{--tinta:#14213D;--nevoa:#E8EEF2;--menta:#3DDC97;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--tinta);background:var(--nevoa);font-size:1.08rem;line-height:1.6}
+.duoviso .heroi{display:grid;grid-template-columns:1fr 1fr;min-height:88vh}
+.duoviso .lado{padding:56px 6vw;display:flex;flex-direction:column;justify-content:space-between}
+.duoviso .esq{background:var(--tinta);color:#fff}
+.duoviso .marca{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(3rem,9vw,7.2rem);line-height:.9;letter-spacing:-.02em}
+.duoviso .esq .marca{text-align:right}
+.duoviso .dir .marca{color:var(--tinta)}
+.duoviso .linha{display:flex;gap:10px;align-items:center;font-weight:600}
+.duoviso .linha i{width:44px;height:3px;background:var(--menta);display:inline-block}
+.duoviso .chamada{font-size:1.4rem;max-width:20em;margin:24px 0}
+.duoviso .btn{align-self:flex-start;background:var(--menta);color:var(--tinta);font-family:"Unbounded",sans-serif;font-weight:500;font-size:.95rem;text-decoration:none;padding:16px 24px;border-radius:999px}
+.duoviso .btn:hover{background:#fff}
+.duoviso section.bloco{padding:80px 0}
+.duoviso h2{font-family:"Unbounded",sans-serif;font-weight:500;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:34px;line-height:1.1}
+.duoviso .pares{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--tinta)}
+.duoviso .pares div{padding:22px 24px 22px 0;border-bottom:1px solid #b8c4cf}
+.duoviso .pares div:nth-child(even){padding-left:24px;border-left:1px solid #b8c4cf}
+.duoviso .pares b{font-family:"Unbounded",sans-serif;font-weight:500;display:block;margin-bottom:4px}
+.duoviso .faixa{background:var(--tinta);color:#fff;padding:70px 0}
+.duoviso .faixa .num{font-family:"Unbounded",sans-serif;font-size:clamp(3rem,8vw,5.5rem);color:var(--menta);line-height:1}
+.duoviso footer{padding:40px 0 80px}
+
+/* ============ CR ODONTOCLIN: prancha técnica ============ */
+.cr{--petroleo:#0B4F4A;--ambar:#F2A541;--papel:#F4F7F6;--grafite:#243433;font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--grafite);background:var(--papel);line-height:1.6;font-size:1.04rem}
+.cr h1,.cr h2,.cr .cond{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;line-height:1.05}
+.cr header{background:var(--petroleo);color:#fff}
+.cr header .w{display:flex;justify-content:space-between;align-items:center;height:68px}
+.cr .logo{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;font-size:1.4rem;text-decoration:none}
+.cr .btn{display:inline-block;background:var(--ambar);color:#1a1a1a;font-weight:500;text-decoration:none;padding:13px 22px;border-radius:4px}
+.cr .btn:hover{background:#fff}
+.cr .heroi{padding:60px 0 40px;background-image:linear-gradient(rgba(11,79,74,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,79,74,.07) 1px,transparent 1px);background-size:40px 40px}
+.cr .heroi .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cr h1{font-size:clamp(2.6rem,6vw,4.2rem);color:var(--petroleo)}
+.cr .heroi p{margin:18px 0 28px;font-size:1.15rem;max-width:28em}
+.cr .prancha{border:1.5px solid var(--petroleo);background:#fff;padding:18px}
+.cr .prancha figcaption{font-family:"IBM Plex Sans Condensed",sans-serif;font-size:.9rem;border-top:1.5px solid var(--petroleo);margin-top:10px;padding-top:8px;display:flex;justify-content:space-between}
+.cr section.bloco{padding:64px 0}
+.cr h2{font-size:clamp(2rem,4.5vw,2.8rem);color:var(--petroleo);margin-bottom:26px}
+.cr table{width:100%;border-collapse:collapse;font-size:1.02rem}
+.cr td{padding:16px 10px;border-bottom:1px solid #c9d6d4;vertical-align:top}
+.cr td:first-child{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;color:var(--petroleo);width:34%;font-size:1.12rem}
+.cr .equipe{display:grid;grid-template-columns:1fr 2fr;gap:30px;align-items:start}
+.cr .placa{background:var(--petroleo);color:#fff;padding:28px}
+.cr .placa .cond{font-size:1.6rem}
+.cr footer{background:var(--grafite);color:#dfe8e6;padding:40px 0 80px}
+
+/* ============ NATHALIA NORONHA: noite de cuidado ============ */
+.nn{--ameixa:#3A1E3B;--ameixa2:#4B2A4C;--blush:#F4C9D6;--perola:#FBF4F6;font-family:"Jost",system-ui,sans-serif;font-weight:300;color:var(--perola);background:var(--ameixa);line-height:1.7;font-size:1.08rem}
+.nn h1,.nn h2,.nn .ital{font-family:"Italiana",serif;font-weight:400;line-height:1.05}
+.nn header .w{display:flex;justify-content:space-between;align-items:center;height:80px}
+.nn .logo{font-family:"Italiana",serif;font-size:1.6rem;text-decoration:none;letter-spacing:.04em}
+.nn .btn{display:inline-block;border:1px solid var(--blush);color:var(--blush);text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:400}
+.nn .btn:hover{background:var(--blush);color:var(--ameixa)}
+.nn .heroi{position:relative;padding:40px 0 90px;overflow:hidden}
+.nn .heroi .w{position:relative;z-index:1}
+.nn h1{font-size:clamp(3.4rem,10vw,8rem);color:var(--blush);max-width:9em}
+.nn .heroi p{max-width:26em;margin:22px 0 32px;font-size:1.2rem}
+.nn .gota{position:absolute;right:-60px;top:20px;width:min(520px,70vw);opacity:.9}
+.nn section.bloco{padding:72px 0;border-top:1px solid rgba(244,201,214,.25)}
+.nn h2{font-size:clamp(2.4rem,6vw,3.6rem);color:var(--blush);margin-bottom:30px}
+.nn .rituais{list-style:none;columns:2;column-gap:60px;max-width:860px}
+.nn .rituais li{break-inside:avoid;padding:14px 0;border-bottom:1px solid rgba(244,201,214,.2)}
+.nn .rituais b{font-weight:500;display:block;color:#fff}
+.nn .avaliacao{display:flex;gap:30px;align-items:baseline;flex-wrap:wrap}
+.nn .avaliacao .ital{font-size:clamp(4rem,12vw,7rem);color:var(--blush);line-height:1}
+.nn footer{padding:40px 0 80px;border-top:1px solid rgba(244,201,214,.25)}
+
+/* ============ FACIALCLIN: proporção ============ */
+.fc{--verde:#12372A;--areia:#E9DCC6;--ouro:#C9A227;--tinta:#1f2a24;font-family:"Work Sans",system-ui,sans-serif;color:var(--tinta);background:var(--areia);line-height:1.6;font-size:1.05rem}
+.fc h1,.fc h2,.fc .syne{font-family:"Syne",sans-serif;font-weight:800;line-height:1}
+.fc .heroi{background:var(--verde);color:var(--areia);padding:30px 0 0;overflow:hidden}
+.fc .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.fc .logo{font-family:"Syne",sans-serif;font-weight:800;font-size:1.5rem;text-decoration:none}
+.fc .heroi .grade{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end}
+.fc h1{font-size:clamp(3rem,8vw,6rem)}
+.fc .heroi p{max-width:26em;margin:22px 0 30px;font-size:1.15rem;color:#d8ccb4}
+.fc .btn{display:inline-block;background:var(--ouro);color:var(--verde);font-weight:500;text-decoration:none;padding:14px 24px;margin-bottom:56px}
+.fc .btn:hover{background:var(--areia)}
+.fc section.bloco{padding:70px 0}
+.fc h2{font-size:clamp(2.2rem,5vw,3.4rem);color:var(--verde);margin-bottom:30px}
+.fc .duas{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.fc .duas h3{font-family:"Syne",sans-serif;font-weight:600;font-size:1.3rem;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--ouro)}
+.fc .duas ul{list-style:none}
+.fc .duas li{padding:9px 0;border-bottom:1px solid #cdbf9f}
+.fc .faixa{background:var(--verde);color:var(--areia);padding:56px 0}
+.fc .faixa .syne{font-size:clamp(2.6rem,7vw,4.4rem);color:var(--ouro)}
+.fc footer{padding:40px 0 80px}
+
+@media (max-width:820px){
+  .soriso .heroi .w,.cr .heroi .w,.cr .equipe,.fc .heroi .grade,.fc .duas{grid-template-columns:1fr}
+  .soriso .lista{grid-template-columns:1fr}
+  .duoviso .heroi{min-height:auto}
+  .duoviso .lado{padding:36px 18px;gap:18px}
+  .duoviso .marca{font-size:3.4rem}
+  .duoviso .chamada{font-size:1.02rem;margin:14px 0}
+  .duoviso .btn{font-size:.8rem;padding:12px 16px}
+  .duoviso .pares{grid-template-columns:1fr}
+  .duoviso .pares div:nth-child(even){padding-left:0;border-left:0}
+  .nn .rituais{columns:1}
+  .soriso .desenho{max-width:320px}
+}
+</style>
+</head>
+<body>
+
+<main id="raiz" class="page">
+  <div>
+    <p style="font-size:1.3rem;font-weight:500">Prévias de sites</p>
+    <p style="margin-top:8px">Guilherme Guimarães</p>
+  </div>
+</main>
+
+<!-- ================= SÓ RISO ================= -->
+<div class="page soriso" data-slug="so-riso">
+  <header><div class="w">
+    <a class="logo" href="#">Só Riso</a>
+    <a class="btn" data-zap href="#">Marcar consulta</a>
+  </div></header>
+  <section class="heroi"><div class="w">
+    <div>
+      <h1><span>Dentista que criança gosta de visitar.</span></h1>
+      <p>Odontopediatria com a Dra. Michele Lins, na Bela Vista. Do primeiro dentinho até a adolescência, com calma, carinho e explicação para os pais.</p>
+      <a class="btn" data-zap href="#">Marcar a primeira consulta</a>
+    </div>
+    <div class="desenho">
+      <div class="adesivo"><span><b>297</b>avaliações no Google</span></div>
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <g fill="none" stroke="#1d2a4d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M90 70 C60 70 48 105 58 140 C66 168 76 190 82 230 C86 256 108 262 116 236 C122 216 128 196 150 196 C172 196 178 216 184 236 C192 262 214 256 218 230 C224 190 234 168 242 140 C252 105 240 70 210 70 C188 70 176 84 150 84 C124 84 112 70 90 70 Z" fill="#fff"/>
+          <circle cx="118" cy="128" r="7" fill="#1d2a4d"/><circle cx="182" cy="128" r="7" fill="#1d2a4d"/>
+          <path d="M120 156 Q150 182 180 156"/>
+        </g>
+        <circle cx="100" cy="150" r="12" fill="#F7A8B8" opacity=".8"/><circle cx="200" cy="150" r="12" fill="#F7A8B8" opacity=".8"/>
+        <path d="M232 52 l8 18 l18 8 l-18 8 l-8 18 l-8 -18 l-18 -8 l18 -8 z" fill="#FFE14D" stroke="#1d2a4d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M60 40 l5 11 l11 5 l-11 5 l-5 11 l-5 -11 l-11 -5 l11 -5 z" fill="#3FA34D"/>
+      </svg>
+    </div>
+  </div></section>
+  <section class="bloco"><div class="w">
+    <h2>O que a gente faz</h2>
+    <ul class="lista">
+      <li>Primeira consulta do bebê</li>
+      <li>Prevenção, limpeza e flúor</li>
+      <li>Restaurações em dentes de leite</li>
+      <li>Selantes</li>
+      <li>Orientação de escovação para a família</li>
+      <li>Atendimento de urgência</li>
+    </ul>
+  </div></section>
+  <section class="bloco"><div class="w">
+    <div class="pais">
+      <h2>Para os pais</h2>
+      <p>A primeira visita é para a criança conhecer o consultório, sem pressa. Você acompanha tudo e sai sabendo como cuidar dos dentes em casa.</p>
+    </div>
+  </div></section>
+  <footer><div class="w onde">
+    <p class="mao" style="font-size:1.8rem;color:#2B4C9B">Onde fica</p>
+    <p>Rua Luar de Prata, 20, Bela Vista, Vitória de Santo Antão (PE)</p>
+    <p class="nota-previa">Prévia feita por Guilherme Guimarães. Serviços e textos são exemplos, a confirmar com a clínica.</p>
+  </div></footer>
+</div>
+
+<!-- ================= DUOVISO ================= -->
+<div class="page duoviso" data-slug="duoviso">
+  <section class="heroi">
+    <div class="lado esq">
+      <div class="linha"><i></i>Odontologia</div>
+      <div class="marca">Duo</div>
+      <div>
+        <p class="chamada">Seu sorriso visto por inteiro: saúde e estética no mesmo plano de tratamento.</p>
+        <a class="btn" data-zap href="#">Agendar avaliação</a>
+      </div>
+    </div>
+    <div class="lado dir">
+      <div class="linha">Matriz, Vitória de Santo Antão</div>
+      <div class="marca">viso</div>
+      <div><p style="font-size:1.15rem">Nota 5,0 em 125 avaliações no Google.</p></div>
+    </div>
+  </section>
+  <section class="bloco"><div class="w">
+    <h2>Tratamentos</h2>
+    <div class="pares">
+      <div><b>Clínica geral</b>Consulta, limpeza e prevenção.</div>
+      <div><b>Restaurações estéticas</b>Resina na cor do dente.</div>
+      <div><b>Clareamento</b>No consultório ou caseiro, com acompanhamento.</div>
+      <div><b>Ortodontia</b>Aparelho fixo e alinhadores.</div>
+      <div><b>Implantes</b>Reposição de dentes perdidos.</div>
+      <div><b>Urgência</b>Dor de dente com atendimento rápido.</div>
+    </div>
+  </div></section>
+  <section class="faixa"><div class="w">
+    <p class="num">125</p>
+    <p style="font-size:1.3rem;max-width:24em;margin-top:10px">pacientes avaliaram a Duoviso no Google, com nota 5,0.</p>
+  </div></section>
+  <footer><div class="w">
+    <p><b>Duoviso Odontologia</b>, Rua Dr. Valois Correia, 116, Matriz, Vitória de Santo Antão (PE)</p>
+    <p class="nota-previa">Prévia feita por Guilherme Guimarães. Tratamentos e textos são exemplos, a confirmar com a clínica.</p>
+  </div></footer>
+</div>
+
+<!-- ================= CR ODONTOCLIN ================= -->
+<div class="page cr" data-slug="cr-odontoclin">
+  <header><div class="w">
+    <a class="logo" href="#">CR OdontoClin</a>
+    <a class="btn" data-zap href="#">Agendar</a>
+  </div></header>
+  <section class="heroi"><div class="w">
+    <div>
+      <h1>Cada dente tratado com planejamento.</h1>
+      <p>Clínica odontológica com o Dr. Caio Arruda, na Rua Dr. José Rufino Bezerra. Diagnóstico explicado, etapas claras e acompanhamento depois do tratamento.</p>
+      <a class="btn" data-zap href="#">Agendar avaliação</a>
+    </div>
+    <figure class="prancha">
+      <svg viewBox="0 0 360 300" aria-hidden="true" font-family="IBM Plex Sans Condensed, sans-serif" font-size="13" fill="#0B4F4A">
+        <g fill="none" stroke="#0B4F4A" stroke-width="2">
+          <path d="M120 40 C90 40 80 70 86 100 C92 130 100 150 104 190 C108 240 124 270 138 250 C146 236 148 200 170 200 C192 200 194 236 202 250 C216 270 232 240 236 190 C240 150 248 130 254 100 C260 70 250 40 220 40 C200 40 190 50 170 50 C150 50 140 40 120 40 Z"/>
+          <path d="M128 62 C110 64 106 86 110 104 C116 132 124 150 126 176 M212 62 C230 64 234 86 230 104 C224 132 216 150 214 176" stroke-dasharray="5 4"/>
+          <path d="M150 90 C146 120 150 150 152 190 M190 90 C194 120 190 150 188 190" stroke="#F2A541" stroke-width="3"/>
+          <line x1="86" y1="70" x2="30" y2="50"/><line x1="128" y1="110" x2="30" y2="130"/><line x1="170" y1="150" x2="320" y2="120"/>
+        </g>
+        <text x="8" y="44">esmalte</text><text x="8" y="146">dentina</text><text x="280" y="112">canal</text>
+      </svg>
+      <figcaption><span>Corte de um molar</span><span>Nota 4,9 · 103 avaliações</span></figcaption>
+    </figure>
+  </div></section>
+  <section class="bloco"><div class="w">
+    <h2>Tratamentos</h2>
+    <table>
+      <tr><td>Avaliação e prevenção</td><td>Consulta completa, limpeza e orientação de cuidados em casa.</td></tr>
+      <tr><td>Endodontia</td><td>Tratamento de canal com explicação de cada etapa.</td></tr>
+      <tr><td>Restaurações</td><td>Resina na cor do dente.</td></tr>
+      <tr><td>Próteses e implantes</td><td>Planejamento para repor dentes perdidos.</td></tr>
+      <tr><td>Urgência</td><td>Atendimento para dor e fraturas.</td></tr>
+    </table>
+  </div></section>
+  <section class="bloco" style="padding-top:0"><div class="w equipe">
+    <div class="placa"><p class="cond">Dr. Caio Arruda</p><p>Cirurgião-dentista</p></div>
+    <p>Espaço para apresentar a formação, as especialidades e o jeito de atender da equipe. Esse texto entra com as informações reais da clínica.</p>
+  </div></section>
+  <footer><div class="w">
+    <p><b>CR OdontoClin</b>, Rua Dr. José Rufino Bezerra, 129, Matriz, Vitória de Santo Antão (PE)</p>
+    <p class="nota-previa">Prévia feita por Guilherme Guimarães. Tratamentos e textos são exemplos, a confirmar com a clínica.</p>
+  </div></footer>
+</div>
+
+<!-- ================= NATHALIA NORONHA ================= -->
+<div class="page nn" data-slug="nathalia-noronha">
+  <header><div class="w">
+    <a class="logo" href="#">Nathalia Noronha Clinic</a>
+    <a class="btn" data-zap href="#">Agendar</a>
+  </div></header>
+  <section class="heroi">
+    <svg class="gota" viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="190" fill="none" stroke="#F4C9D6" stroke-opacity=".25"/>
+      <circle cx="200" cy="200" r="140" fill="none" stroke="#F4C9D6" stroke-opacity=".18"/>
+      <path d="M200 70 C240 140 290 190 290 250 C290 300 250 335 200 335 C150 335 110 300 110 250 C110 190 160 140 200 70 Z" fill="#F4C9D6" fill-opacity=".14" stroke="#F4C9D6" stroke-width="1.5"/>
+      <path d="M160 250 C160 280 178 300 205 304" fill="none" stroke="#FBF4F6" stroke-width="2" stroke-linecap="round" stroke-opacity=".7"/>
+    </svg>
+    <div class="w">
+      <h1>Pele cuidada com calma.</h1>
+      <p>Estética facial e corporal no Livramento. Cada tratamento começa por uma avaliação da sua pele, sem pacote pronto.</p>
+      <a class="btn" data-zap href="#">Agendar avaliação</a>
+    </div>
+  </section>
+  <section class="bloco"><div class="w">
+    <h2>Tratamentos</h2>
+    <ul class="rituais">
+      <li><b>Limpeza de pele</b>Profunda, com extração e hidratação.</li>
+      <li><b>Peeling</b>Renovação da pele com indicação na avaliação.</li>
+      <li><b>Drenagem linfática</b>Manual, para inchaço e retenção.</li>
+      <li><b>Tratamentos corporais</b>Protocolos definidos para cada caso.</li>
+      <li><b>Hidratação facial</b>Para pele desidratada ou sensível.</li>
+      <li><b>Avaliação de pele</b>O primeiro passo de qualquer tratamento.</li>
+    </ul>
+  </div></section>
+  <section class="bloco"><div class="w avaliacao">
+    <span class="ital">4,9</span>
+    <p style="max-width:22em">Nota no Google em 87 avaliações de clientes da clínica.</p>
+  </div></section>
+  <footer><div class="w">
+    <p>Travessa do Livramento, 45, Livramento, Vitória de Santo Antão (PE)</p>
+    <p class="nota-previa">Prévia feita por Guilherme Guimarães. Tratamentos e textos são exemplos, a confirmar com a clínica.</p>
+  </div></footer>
+</div>
+
+<!-- ================= FACIALCLIN ================= -->
+<div class="page fc" data-slug="facialclin">
+  <section class="heroi"><div class="w">
+    <div class="topo"><a class="logo" href="#">FacialClin</a><span>Cajá, Vitória de Santo Antão</span></div>
+    <div class="grade">
+      <div>
+        <h1>O sorriso faz parte do rosto.</h1>
+        <p>Odontologia e estética orofacial pensadas juntas, para um resultado que combina com você.</p>
+        <a class="btn" data-zap href="#">Agendar avaliação</a>
+      </div>
+      <svg viewBox="0 0 300 330" aria-hidden="true">
+        <g fill="none" stroke="#E9DCC6" stroke-width="2.5" stroke-linecap="round">
+          <path d="M150 22 C98 22 72 64 72 128 C72 196 96 262 150 298 C204 262 228 196 228 128 C228 64 202 22 150 22 Z"/>
+          <path d="M122 240 Q150 256 178 240"/>
+          <path d="M110 128 Q124 120 138 128 M162 128 Q176 120 190 128"/>
+          <path d="M150 140 L143 200 L157 200"/>
+        </g>
+        <g stroke="#C9A227" stroke-width="1.5" stroke-dasharray="6 5">
+          <line x1="20" y1="112" x2="280" y2="112"/><line x1="20" y1="205" x2="280" y2="205"/><line x1="20" y1="298" x2="280" y2="298"/>
+        </g>
+      </svg>
+    </div>
+  </div></section>
+  <section class="bloco"><div class="w">
+    <h2>O que a clínica oferece</h2>
+    <div class="duas">
+      <div><h3>Odontologia</h3><ul><li>Avaliação e limpeza</li><li>Restaurações estéticas</li><li>Clareamento</li><li>Implantes e próteses</li></ul></div>
+      <div><h3>Estética orofacial</h3><ul><li>Harmonização orofacial</li><li>Planejamento do sorriso</li><li>Avaliação facial completa</li></ul></div>
+    </div>
+  </div></section>
+  <section class="faixa"><div class="w">
+    <p class="syne">5,0 no Google</p>
+    <p style="margin-top:10px;font-size:1.2rem">Nota máxima em 77 avaliações.</p>
+  </div></section>
+  <footer><div class="w">
+    <p><b>FacialClin</b>, Rua Valter de Barros, Cajá, Vitória de Santo Antão (PE)</p>
+    <p class="nota-previa">Prévia feita por Guilherme Guimarães. Serviços e textos são exemplos, a confirmar com a clínica.</p>
+  </div></footer>
+</div>
+
+<a class="zap" data-zap href="#" aria-label="Conversar no WhatsApp" style="display:none"><svg viewBox="0 0 32 32" fill="#06210f"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a>
+
+<script>
+const CLINICAS = {
+  "so-riso":          { nome:"Clínica Só Riso",        zap:"5581991582012" },
+  "duoviso":          { nome:"Duoviso Odontologia",    zap:"5581998047598" },
+  "cr-odontoclin":    { nome:"CR OdontoClin",          zap:"5581981318112" },
+  "nathalia-noronha": { nome:"Nathalia Noronha Clinic",zap:"5581987830569" },
+  "facialclin":       { nome:"FacialClin",             zap:"5581982862325" }
+};
+const slug = (location.hash.slice(1) || location.pathname.replace(/^\/+|\/+$/g,"")).toLowerCase();
+const c = CLINICAS[slug];
+if (c){
+  document.querySelector(`[data-slug="${slug}"]`).classList.add("on");
+  document.title = c.nome + " | Prévia de site";
+  const link = `https://wa.me/${c.zap}?text=${encodeURIComponent("Olá! Vi o site da " + c.nome + " e quero agendar uma avaliação.")}`;
+  document.querySelectorAll("[data-zap]").forEach(a=>{ a.href = link; a.target="_blank"; a.rel="noopener"; });
+  document.querySelector(".zap").style.display = "grid";
+} else {
+  document.getElementById("raiz").classList.add("on");
+}
+</script>
+</body>
+</html>
